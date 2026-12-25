@@ -1,0 +1,10 @@
+groups:
+  - name: model_quality
+    rules:
+      - alert: LowModelF1
+        expr: model_f1_score < scalar(model_f1_threshold)
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "F1 below monitoring threshold ({{ $labels.scenario }})"

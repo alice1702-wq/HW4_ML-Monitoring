@@ -1,0 +1,30 @@
+rule_files:
+  - rules.yml
+evaluation_interval: 5s
+tests:
+  - interval: 5s
+    input_series:
+      - series: 'model_f1_threshold'
+        values: '0.65+0x9'
+      - series: 'model_f1_score{scenario="degraded"}'
+        values: '0.7 0.6 0.6 0.6 0.6 0.6 0.7 0.7 0.65 0.65'
+      - series: 'model_f1_score{scenario="healthy"}'
+        values: '0.7+0x9'
+    alert_rule_test:
+      - eval_time: 15s
+        alertname: LowModelF1
+        exp_alerts: []
+      - eval_time: 20s
+        alertname: LowModelF1
+        exp_alerts:
+          - exp_labels:
+              scenario: degraded
+              severity: warning
+            exp_annotations:
+              summary: "F1 below monitoring threshold (degraded)"
+      - eval_time: 30s
+        alertname: LowModelF1
+        exp_alerts: []
+      - eval_time: 45s
+        alertname: LowModelF1
+        exp_alerts: []

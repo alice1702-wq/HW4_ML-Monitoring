@@ -1,0 +1,23 @@
+{
+  "reference_f1": 0.8253968253968254,
+  "baseline_f1": 0.7,
+  "threshold": 0.65,
+  "scenarios": {
+    "baseline": {
+      "f1": 0.7,
+      "n": 150
+    },
+    "age_drift": {
+      "f1": 0.7,
+      "n": 150
+    },
+    "target_drift": {
+      "f1": 0.5,
+      "n": 150
+    },
+    "combined_drift": {
+      "f1": 0.5405405405405406,
+      "n": 150
+    }
+  }
+}

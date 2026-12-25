@@ -1,0 +1,29 @@
+name: Reproducibility
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install poetry==2.2.1
+      - run: poetry check --lock
+      - run: poetry install --no-interaction
+      - run: poetry run python run.py
+      - run: poetry run pytest -q
+      - run: docker compose config -q
+      - run: docker compose up --build -d
+      - run: docker compose exec -T prometheus promtool check config /etc/prometheus/prometheus.yml
+      - run: docker compose exec -T -w /etc/prometheus prometheus promtool test rules rules_test.yml
+      - run: poetry run python verify.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: monitoring-evidence
+          path: reports/
+      - run: docker compose down
+        if: always()

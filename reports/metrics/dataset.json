@@ -1,0 +1,64 @@
+{
+  "n": 891,
+  "columns": [
+    "passengerid",
+    "survived",
+    "pclass",
+    "sex",
+    "age",
+    "sibsp",
+    "parch",
+    "fare",
+    "embarked"
+  ],
+  "missing": {
+    "passengerid": 0,
+    "survived": 0,
+    "pclass": 0,
+    "sex": 0,
+    "age": 177,
+    "sibsp": 0,
+    "parch": 0,
+    "fare": 0,
+    "embarked": 2
+  },
+  "sha256": "a8f286001a8cc98fcef9e104ad903d392561876e9c0bc5408a059b9b04e5453b",
+  "unique_ids": 891,
+  "duplicate_feature_rows": 127,
+  "splits": {
+    "train": {
+      "n": 445,
+      "positive_rate": 0.3842696629213483
+    },
+    "reference": {
+      "n": 178,
+      "positive_rate": 0.38202247191011235
+    },
+    "current_pool": {
+      "n": 268,
+      "positive_rate": 0.3843283582089552
+    }
+  },
+  "seed": 42,
+  "features": [
+    "pclass",
+    "sex",
+    "age",
+    "sibsp",
+    "parch",
+    "fare",
+    "embarked"
+  ],
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "catboost": "1.2.8",
+    "matplotlib": "3.10.3",
+    "evidently": "0.7.21",
+    "prometheus-client": "0.22.1",
+    "requests": "2.32.5"
+  }
+}

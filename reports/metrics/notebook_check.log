@@ -1,0 +1,101 @@
+Cell 1: passed
+                  n  positive_rate
+train         445.0       0.384270
+reference     178.0       0.382022
+current_pool  268.0       0.384328
+Missing: {'passengerid': 0, 'survived': 0, 'pclass': 0, 'sex': 0, 'age': 177, 'sibsp': 0, 'parch': 0, 'fare': 0, 'embarked': 2}
+Seed: 42
+Cell 3: passed
+                    n  positive_n  ...  delta_f1_reference  delta_f1_baseline
+scenario                           ...                                       
+reference       178.0        68.0  ...              0.0000             0.1254
+baseline        150.0        45.0  ...             -0.1254             0.0000
+age_drift       150.0        45.0  ...             -0.1254             0.0000
+target_drift    150.0        15.0  ...             -0.3254            -0.2000
+combined_drift  150.0        15.0  ...             -0.2849            -0.1595
+
+[5 rows x 15 columns]
+<IPython.core.display.Image object>
+<IPython.core.display.Image object>
+Cell 5: passed
+          scenario      column  ... threshold  drift_flag
+0         baseline         age  ...      0.05       False
+1         baseline       sibsp  ...      0.05       False
+2         baseline       parch  ...      0.10       False
+3         baseline        fare  ...      0.05       False
+4         baseline       score  ...      0.05       False
+5         baseline      pclass  ...      0.05       False
+6         baseline         sex  ...      0.05       False
+7         baseline    embarked  ...      0.10       False
+8         baseline  prediction  ...      0.05       False
+9         baseline    survived  ...      0.05       False
+10       age_drift         age  ...      0.05       False
+11       age_drift       sibsp  ...      0.05       False
+12       age_drift       parch  ...      0.10       False
+13       age_drift        fare  ...      0.05       False
+14       age_drift       score  ...      0.05       False
+15       age_drift      pclass  ...      0.05       False
+16       age_drift         sex  ...      0.05       False
+17       age_drift    embarked  ...      0.10       False
+18       age_drift  prediction  ...      0.05       False
+19       age_drift    survived  ...      0.05       False
+20    target_drift         age  ...      0.05       False
+21    target_drift       sibsp  ...      0.05       False
+22    target_drift       parch  ...      0.10        True
+23    target_drift        fare  ...      0.05       False
+24    target_drift       score  ...      0.05        True
+25    target_drift      pclass  ...      0.05       False
+26    target_drift         sex  ...      0.05        True
+27    target_drift    embarked  ...      0.10       False
+28    target_drift  prediction  ...      0.05        True
+29    target_drift    survived  ...      0.05        True
+30  combined_drift         age  ...      0.05        True
+31  combined_drift       sibsp  ...      0.05       False
+32  combined_drift       parch  ...      0.10        True
+33  combined_drift        fare  ...      0.05       False
+34  combined_drift       score  ...      0.05        True
+35  combined_drift      pclass  ...      0.05       False
+36  combined_drift         sex  ...      0.05        True
+37  combined_drift    embarked  ...      0.10       False
+38  combined_drift  prediction  ...      0.05        True
+39  combined_drift    survived  ...      0.05        True
+
+[40 rows x 6 columns]
+        column      method  ...  corrected_alpha        scenario
+20    survived  chi-square  ...            0.005    target_drift
+21  prediction  chi-square  ...            0.005    target_drift
+22       score          KS  ...            0.005    target_drift
+23         sex  chi-square  ...            0.005    target_drift
+30    survived  chi-square  ...            0.005  combined_drift
+31  prediction  chi-square  ...            0.005  combined_drift
+32       score          KS  ...            0.005  combined_drift
+33         sex  chi-square  ...            0.005  combined_drift
+
+[8 rows x 11 columns]
+Cell 7: passed
+         scenario     sex    n  ...  small_group  small_positive  small_negative
+0       reference  female   63  ...        False           False           False
+1       reference    male  115  ...        False           False           False
+2        baseline  female   44  ...        False           False           False
+3        baseline    male  106  ...        False           False           False
+4       age_drift  female   44  ...        False           False           False
+5       age_drift    male  106  ...        False           False           False
+6    target_drift  female   31  ...        False           False           False
+7    target_drift    male  119  ...        False            True           False
+8  combined_drift  female   31  ...        False           False           False
+9  combined_drift    male  119  ...        False            True           False
+
+[10 rows x 14 columns]
+         scenario  DI_min_max  DPD_female_minus_male  EOD_female_minus_male
+0       reference      0.0752                 0.7487                 0.5499
+1        baseline      0.0122                 0.7633                 0.8750
+2       age_drift      0.0122                 0.7633                 0.8750
+3    target_drift      0.0274                 0.5961                 0.8182
+4  combined_drift      0.0411                 0.5877                 0.5682
+<IPython.core.display.Image object>
+Cell 9: passed
+{'reference_f1': 0.8253968253968254, 'baseline_f1': 0.7, 'threshold': 0.65, 'scenarios': {'baseline': {'f1': 0.7, 'n': 150}, 'age_drift': {'f1': 0.7, 'n': 150}, 'target_drift': {'f1': 0.5, 'n': 150}, 'combined_drift': {'f1': 0.5405405405405406, 'n': 150}}}
+Target: up
+[('target_drift', 'firing'), ('combined_drift', 'firing')]
+Cell 11: passed
+All code cells passed as plain Python. Jupyter kernel execution not verified (ZeroMQ unavailable in sandbox).

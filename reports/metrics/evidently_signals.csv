@@ -1,0 +1,41 @@
+scenario,column,method,value,threshold,drift_flag
+baseline,age,K-S p_value,0.5535132035840724,0.05,False
+baseline,sibsp,K-S p_value,0.9993854149424629,0.05,False
+baseline,parch,jensenshannon,0.0781039856569037,0.1,False
+baseline,fare,K-S p_value,0.9822146113215023,0.05,False
+baseline,score,K-S p_value,0.24607526329417592,0.05,False
+baseline,pclass,chi-square p_value,0.3216109863669002,0.05,False
+baseline,sex,Z-test p_value,0.24353495406384362,0.05,False
+baseline,embarked,jensenshannon,0.04998446454219369,0.1,False
+baseline,prediction,Z-test p_value,0.06404918261789772,0.05,False
+baseline,survived,Z-test p_value,0.11940381044226345,0.05,False
+age_drift,age,K-S p_value,0.1374507510688071,0.05,False
+age_drift,sibsp,K-S p_value,0.9993854149424629,0.05,False
+age_drift,parch,jensenshannon,0.0781039856569037,0.1,False
+age_drift,fare,K-S p_value,0.9822146113215023,0.05,False
+age_drift,score,K-S p_value,0.24607526329417592,0.05,False
+age_drift,pclass,chi-square p_value,0.3216109863669002,0.05,False
+age_drift,sex,Z-test p_value,0.24353495406384362,0.05,False
+age_drift,embarked,jensenshannon,0.04998446454219369,0.1,False
+age_drift,prediction,Z-test p_value,0.06404918261789772,0.05,False
+age_drift,survived,Z-test p_value,0.11940381044226345,0.05,False
+target_drift,age,K-S p_value,0.5539153588450474,0.05,False
+target_drift,sibsp,K-S p_value,0.5791599414212756,0.05,False
+target_drift,parch,jensenshannon,0.11381526072085132,0.1,True
+target_drift,fare,K-S p_value,0.3950460007620497,0.05,False
+target_drift,score,K-S p_value,0.0007202186866739314,0.05,True
+target_drift,pclass,chi-square p_value,0.6211139252494822,0.05,False
+target_drift,sex,Z-test p_value,0.0032982445695510787,0.05,True
+target_drift,embarked,jensenshannon,0.06651319301366064,0.1,False
+target_drift,prediction,Z-test p_value,8.808981983077224e-05,0.05,True
+target_drift,survived,Z-test p_value,4.837378053679231e-09,0.05,True
+combined_drift,age,K-S p_value,0.041425318230318524,0.05,True
+combined_drift,sibsp,K-S p_value,0.5791599414212756,0.05,False
+combined_drift,parch,jensenshannon,0.11381526072085132,0.1,True
+combined_drift,fare,K-S p_value,0.3950460007620497,0.05,False
+combined_drift,score,K-S p_value,0.0011602612053795544,0.05,True
+combined_drift,pclass,chi-square p_value,0.6211139252494822,0.05,False
+combined_drift,sex,Z-test p_value,0.0032982445695510787,0.05,True
+combined_drift,embarked,jensenshannon,0.06651319301366064,0.1,False
+combined_drift,prediction,Z-test p_value,0.00016691551087943957,0.05,True
+combined_drift,survived,Z-test p_value,4.837378053679231e-09,0.05,True

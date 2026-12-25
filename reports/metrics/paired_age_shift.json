@@ -1,0 +1,14 @@
+{
+  "age_drift": {
+    "n_age_observed": 122,
+    "mean_delta_years": 5.0,
+    "min_delta_years": 5.0,
+    "max_delta_years": 5.0
+  },
+  "combined_drift": {
+    "n_age_observed": 115,
+    "mean_delta_years": 5.0,
+    "min_delta_years": 5.0,
+    "max_delta_years": 5.0
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "expected": {
+    "baseline": 0.7,
+    "age_drift": 0.7,
+    "target_drift": 0.5,
+    "combined_drift": 0.5405405405405406
+  },
+  "expected_firing": [
+    "combined_drift",
+    "target_drift"
+  ],
+  "targets": {
+    "status": "success",
+    "data": {
+      "activeTargets": [
+        {
+          "discoveredLabels": {
+            "__address__": "127.0.0.1:18000",
+            "__metrics_path__": "/metrics",
+            "__scheme__": "http",
+            "__scrape_interval__": "5s",
+            "__scrape_timeout__": "5s",
+            "job": "ml_model"
+          },
+          "labels": {
+            "instance": "127.0.0.1:18000",
+            "job": "ml_model"
+          },
+          "scrapePool": "ml_model",
+          "scrapeUrl": "http://127.0.0.1:18000/metrics",
+          "globalUrl": "http://0e9bae61cb3e:18000/metrics",
+          "lastError": "",
+          "lastScrape": "2026-12-25T13:47:17.078918231+01:00",
+          "lastScrapeDuration": 0.003622774,
+          "health": "up",
+          "scrapeInterval": "5s",
+          "scrapeTimeout": "5s"
+        }
+      ],
+      "droppedTargets": [],
+      "droppedTargetCounts": {
+        "ml_model": 0
+      }
+    }
+  },
+  "query": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "model_f1_score",
+            "instance": "127.0.0.1:18000",
+            "job": "ml_model",
+            "scenario": "baseline"
+          },
+          "value": [
+            1798202838.874,
+            "0.7"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "model_f1_score",
+            "instance": "127.0.0.1:18000",
+            "job": "ml_model",
+            "scenario": "age_drift"
+          },
+          "value": [
+            1798202838.874,
+            "0.7"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "model_f1_score",
+            "instance": "127.0.0.1:18000",
+            "job": "ml_model",
+            "scenario": "target_drift"
+          },
+          "value": [
+            1798202838.874,
+            "0.5"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "model_f1_score",
+            "instance": "127.0.0.1:18000",
+            "job": "ml_model",
+            "scenario": "combined_drift"
+          },
+          "value": [
+            1798202838.874,
+            "0.5405405405405406"
+          ]
+        }
+      ]
+    }
+  },
+  "threshold": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "model_f1_threshold",
+            "instance": "127.0.0.1:18000",
+            "job": "ml_model"
+          },
+          "value": [
+            1798202838.875,
+            "0.65"
+          ]
+        }
+      ]
+    }
+  },
+  "alerts": {
+    "status": "success",
+    "data": {
+      "alerts": [
+        {
+          "labels": {
+            "alertname": "LowModelF1",
+            "instance": "127.0.0.1:18000",
+            "job": "ml_model",
+            "scenario": "target_drift",
+            "severity": "warning"
+          },
+          "annotations": {
+            "summary": "F1 below monitoring threshold (target_drift)"
+          },
+          "state": "firing",
+          "activeAt": "2026-12-25T12:47:02.022667211Z",
+          "value": "5e-01"
+        },
+        {
+          "labels": {
+            "alertname": "LowModelF1",
+            "instance": "127.0.0.1:18000",
+            "job": "ml_model",
+            "scenario": "combined_drift",
+            "severity": "warning"
+          },
+          "annotations": {
+            "summary": "F1 below monitoring threshold (combined_drift)"
+          },
+          "state": "firing",
+          "activeAt": "2026-12-25T12:47:02.022667211Z",
+          "value": "5.405405405405406e-01"
+        }
+      ]
+    }
+  },
+  "exporter_metrics": "# HELP model_f1_score F1 for each evaluation scenario\n# TYPE model_f1_score gauge\nmodel_f1_score{scenario=\"baseline\"} 0.7\nmodel_f1_score{scenario=\"age_drift\"} 0.7\nmodel_f1_score{scenario=\"target_drift\"} 0.5\nmodel_f1_score{scenario=\"combined_drift\"} 0.5405405405405406\n# HELP model_window_size Labeled observations\n# TYPE model_window_size gauge\nmodel_window_size{scenario=\"baseline\"} 150.0\nmodel_window_size{scenario=\"age_drift\"} 150.0\nmodel_window_size{scenario=\"target_drift\"} 150.0\nmodel_window_size{scenario=\"combined_drift\"} 150.0\n# HELP model_f1_reference Reference F1\n# TYPE model_f1_reference gauge\nmodel_f1_reference 0.8253968253968254\n# HELP model_f1_baseline Clean current control F1\n# TYPE model_f1_baseline gauge\nmodel_f1_baseline 0.7\n# HELP model_f1_threshold Allowed F1 threshold\n# TYPE model_f1_threshold gauge\nmodel_f1_threshold 0.65\n",
+  "checked_at_utc": "2026-12-25T12:47:18Z"
+}
